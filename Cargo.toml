@@ -1,0 +1,21 @@
+[package]
+name = "fair-dice-game"
+version = "0.1.0"
+description = "Provably fair dice casino game on Solana using VRF"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "fair_dice_game"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = "0.30.1"
+anchor-spl = "0.30.1"
+orao-solana-vrf = { version = "0.4.0", features = ["cpi"] }
